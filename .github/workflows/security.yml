@@ -1,20 +1,20 @@
 name: Security
 
 # Separate from CI because of the schedule: a new advisory or a slow fuzz crash can appear with no
-# commit to trigger a run.
+# commit to trigger a run. Weekly, on the day after Dependabot's Monday run has had a chance to fix it.
 on:
   push:
     branches: [main]
   pull_request:
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "17 4 * * 2"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 # A pull request's runs replace each other. Every other run has a group of its own, so a release
-# waiting on a commit's audit is never queued behind the nightly fuzz or replaced by a later push.
+# waiting on a commit's audit is never queued behind the weekly fuzz or replaced by a later push.
 concurrency:
   group: security-${{ github.event_name == 'pull_request' && github.ref || format('{0}-{1}', github.event_name, github.sha) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
