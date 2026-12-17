@@ -13,6 +13,8 @@ updates:
     ignore:
       # Vendored with Sennel's patches in vendor/keepass; an upgrade carries them by hand.
       - dependency-name: keepass
+      # Vendored with Sennel's patch in vendor/rqrr; an upgrade carries it by hand.
+      - dependency-name: rqrr
       # Pinned because 0.5.39 and later do not build on macOS. Check new releases by hand.
       - dependency-name: challenge_response
       # Must match the major version keepass uses, so it moves with keepass.

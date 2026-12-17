@@ -8,6 +8,9 @@ resolver = "3"
 # keepass 0.14.0 with two attachment fixes. vendor/keepass/SENNEL-PATCHES.md says what and why, and
 # what a version bump has to carry over or drop.
 keepass = { path = "vendor/keepass" }
+# rqrr 0.11.0 with a bounded alignment-pattern search, so a crafted QR image cannot hang a decode.
+# vendor/rqrr/SENNEL-PATCHES.md says what and why.
+rqrr = { path = "vendor/rqrr" }
 
 # Shared by the workspace crates, so the pins and features are written once.
 [workspace.dependencies]
